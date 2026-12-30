@@ -1,6 +1,7 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 
+import App from "./App.jsx";
 import Course from "./Course.jsx";
 import LearningPath from "./LearningPath.jsx";
 import ProfileForm from "./ProfileForm.jsx";
@@ -62,10 +63,10 @@ test("a goal chosen by hand is sent to the server", async () => {
 test("the form needs an area, then sends no goal by default", () => {
   const onSave = vi.fn(async () => {});
   render(<ProfileForm catalogue={catalogue} profile={null} onSave={onSave} />);
-  fireEvent.click(screen.getByRole("button"));
+  fireEvent.click(screen.getByRole("button", { name: "Show my courses" }));
   expect(screen.getByText("Choose at least one area.")).toBeTruthy();
   fireEvent.click(screen.getByLabelText("Web"));
-  fireEvent.click(screen.getByRole("button"));
+  fireEvent.click(screen.getByRole("button", { name: "Show my courses" }));
   expect(onSave).toHaveBeenCalledWith({ interests: ["web"], known: [], goal: null, about: "" });
 });
 
@@ -118,4 +119,33 @@ test("a profile lost by the server is sent back with its streak", async () => {
   const calls = mockServer((url, method) => (method === "GET" ? [404, {}] : [201, { ...profile, id: "p2" }]));
   expect((await loadProfile()).id).toBe("p2");
   expect(calls[1][2]).toMatchObject({ completed: ["c1"], days: ["2026-12-30"] });
+});
+
+function appAnswer(url, method) {
+  if (url === "/api/catalogue") return [200, { ...catalogue, total: 3 }];
+  if (url.startsWith("/api/demo/")) return [201, { ...profile, id: "demo1" }];
+  if (method === "GET" && url === "/api/profiles/p1") return [200, profile];
+  if (url.endsWith("/path")) return pathAnswer(url);
+  return [200, []];
+}
+
+test("the demo opens in one click and can be left", async () => {
+  mockServer(appAnswer);
+  render(<App />);
+  fireEvent.click(await screen.findByRole("button", { name: "Try a demo profile" }));
+  await screen.findByText("Your path to react");
+  expect(JSON.parse(localStorage.getItem("edugen"))).toMatchObject({ id: "demo1", demo: true });
+  fireEvent.click(screen.getByRole("button", { name: "Create my own profile" }));
+  await screen.findByText("What do you want to learn?");
+  expect(localStorage.getItem("edugen")).toBeNull();
+});
+
+test("a demo link never replaces a saved profile", async () => {
+  keepCopy(profile);
+  history.replaceState(null, "", "/?demo");
+  const calls = mockServer(appAnswer);
+  render(<App />);
+  await screen.findByText("Courses for you");
+  expect(calls.some((call) => call[1].startsWith("/api/demo"))).toBe(false);
+  history.replaceState(null, "", "/");
 });

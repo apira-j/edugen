@@ -1,17 +1,25 @@
 """Finds the courses that fit a person: text similarity, goal, prerequisites and rating."""
 
 from collections import Counter
+from functools import cached_property
 
 import numpy as np
 from sklearn.decomposition import TruncatedSVD
 from sklearn.feature_extraction.text import TfidfVectorizer
-from sklearn.preprocessing import normalize
 
+from app.embeddings import embed
 from app.graph import AVERAGE
 
-TOPICS = 100  # number of topics kept by the SVD
-MODES = ("tfidf", "svd", "hybrid")
-CLOSE = 0.15  # similarity from which a course counts as close to the free text
+# words: TF-IDF. svd: the first version of EduGen, kept for the comparison in eval/run.py.
+# meaning: embeddings. both: words and meaning together, used by the app.
+MODES = ("words", "svd", "meaning", "both")
+MEANING = 0.7  # share of the embeddings in "both", chosen on eval/queries.json
+CLOSE = 0.15  # similarity from which a course counts as close to a text
+
+
+def unit(rows):
+    """Give every row length 1, so that a product of two rows is their similarity."""
+    return rows / np.maximum(np.linalg.norm(rows, axis=-1, keepdims=True), 1e-9)
 
 
 class Recommender:
@@ -19,31 +27,37 @@ class Recommender:
         self.courses = courses
         self.graph = graph
         texts = [self._text(course) for course in courses]
+        titled = [f"{course['title']} {text}" for course, text in zip(courses, texts)]  # titles count twice
         self.vectorizer = TfidfVectorizer(stop_words="english", ngram_range=(1, 2), sublinear_tf=True)
-        self.tfidf = self.vectorizer.fit_transform(texts)
-        # SVD groups words that appear together, so a course can match without sharing the exact words.
-        self.svd = TruncatedSVD(n_components=TOPICS, random_state=0)
-        self.topics = normalize(self.svd.fit_transform(self.tfidf))
+        self.tfidf = self.vectorizer.fit_transform(titled)
+        vectors = embed(texts)
+        self.average = vectors.mean(axis=0)  # what all courses share says nothing about one of them
+        self.vectors = unit(vectors - self.average)
 
     def _text(self, course):
-        # The title says more than the description, so it counts twice.
-        names = [self.graph.skills[skill]["name"] for skill in course["teaches"]]
-        return " ".join([course["title"]] * 2 + names + [course["description"]])
+        names = ", ".join(self.graph.skills[skill]["name"] for skill in course["teaches"])
+        return f"{course['title']}. {names}. {course['description']}"
 
-    def similarity(self, query, mode="hybrid", weight=0.5):
-        """One score per course. weight is the share of the SVD score in the hybrid mode."""
-        vector = self.vectorizer.transform([query])
-        words = (self.tfidf @ vector.T).toarray().ravel()
-        projected = self.svd.transform(vector)
-        length = np.linalg.norm(projected)
-        topics = self.topics @ (projected / length).ravel() if length > 1e-9 else np.zeros(len(self.courses))
-        topics = np.clip(topics, 0, 1)
-        return {"tfidf": words, "svd": topics, "hybrid": (1 - weight) * words + weight * topics}[mode]
+    @cached_property
+    def svd(self):
+        svd = TruncatedSVD(n_components=100, random_state=0)
+        return svd, unit(svd.fit_transform(self.tfidf))
 
-    def search(self, query, limit=None, mode="hybrid"):
+    def similarity(self, query, mode="both"):
+        """One score per course, usually between 0 and 1."""
+        words = (self.tfidf @ self.vectorizer.transform([query]).T).toarray().ravel()
+        if mode == "words":
+            return words
+        if mode == "svd":
+            svd, topics = self.svd
+            return (words + topics @ unit(svd.transform(self.vectorizer.transform([query])))[0]) / 2
+        meaning = self.vectors @ unit(embed([query])[0] - self.average) if query.strip() else words
+        return meaning if mode == "meaning" else MEANING * meaning + (1 - MEANING) * words
+
+    def search(self, query, limit=None, mode="both", lowest=CLOSE):
         scores = self.similarity(query, mode)
         order = np.argsort(-scores, kind="stable")
-        return [self.courses[index] for index in order if scores[index] > 0.05][:limit]
+        return [self.courses[index] for index in order if scores[index] >= lowest][:limit]
 
     def recommend(self, profile, goals, limit=12, per_skill=2):
         """Rank the courses that teach something new, with at most per_skill courses for one skill."""

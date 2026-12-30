@@ -2,7 +2,7 @@
 
 import json
 from contextlib import asynccontextmanager
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException, Query
@@ -14,6 +14,7 @@ from app.graph import SkillGraph
 from app.recommender import Recommender
 
 GRAPH = SkillGraph(**json.loads((db.ROOT / "data" / "skills.json").read_text(encoding="utf-8")))
+DEMO = json.loads((db.ROOT / "data" / "demo.json").read_text(encoding="utf-8"))
 PAGES = Path(__file__).parents[2] / "frontend" / "dist"
 state = {}
 
@@ -80,6 +81,11 @@ def load(profile_id):
     return {**profile, "skills": sorted(set(profile["known"]) | learned)}
 
 
+def check_today(day):
+    if abs((day - datetime.now(timezone.utc).date()).days) > 1:
+        raise HTTPException(422, "This day is not today.")
+
+
 def goal_of(profile):
     return profile["goal"] or GRAPH.areas[profile["interests"][0]]["goal"]
 
@@ -129,6 +135,14 @@ def create_profile(body: NewProfile):
     return load(db.save_profile(data))
 
 
+@app.post("/api/demo/{day}", status_code=201)
+def create_demo(day: date):
+    """A new profile with made-up progress, so that a visitor sees every page filled. day is the visitor's today."""
+    check_today(day)
+    days = [day - timedelta(days=ago) for ago in DEMO["days_ago"]]
+    return create_profile(NewProfile(**{key: DEMO[key] for key in DEMO if key != "days_ago"}, days=days))
+
+
 @app.get("/api/profiles/{profile_id}")
 def read_profile(profile_id: str):
     return load(profile_id)
@@ -172,8 +186,7 @@ def match_job(profile_id: str, body: JobAd):
 def add_day(profile_id: str, day: date):
     """Count a day of learning. The day comes from the browser, because the server has another time zone."""
     load(profile_id)
-    if abs((day - datetime.now(timezone.utc).date()).days) > 1:
-        raise HTTPException(422, "Only today can be added.")
+    check_today(day)
     db.add_day(profile_id, day.isoformat())
     return load(profile_id)
 

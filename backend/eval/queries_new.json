@@ -1,0 +1,273 @@
+[
+ {
+  "query": "I have never written a program and want to start",
+  "skills": [
+   "python"
+  ]
+ },
+ {
+  "query": "write small scripts to save time at work",
+  "skills": [
+   "python"
+  ]
+ },
+ {
+  "query": "pass the technical test of a software company",
+  "skills": [
+   "algorithms"
+  ]
+ },
+ {
+  "query": "make my code faster with better sorting and searching",
+  "skills": [
+   "algorithms"
+  ]
+ },
+ {
+  "query": "work on the same code with other developers without losing changes",
+  "skills": [
+   "git"
+  ]
+ },
+ {
+  "query": "check that my program has no bugs before release",
+  "skills": [
+   "testing"
+  ]
+ },
+ {
+  "query": "use a terminal on a server",
+  "skills": [
+   "linux"
+  ]
+ },
+ {
+  "query": "get information out of company tables",
+  "skills": [
+   "sql"
+  ]
+ },
+ {
+  "query": "know if a result is due to chance",
+  "skills": [
+   "statistics"
+  ]
+ },
+ {
+  "query": "understand vectors and matrices",
+  "skills": [
+   "linear-algebra"
+  ]
+ },
+ {
+  "query": "clean and explore a dataset in a notebook",
+  "skills": [
+   "pandas"
+  ]
+ },
+ {
+  "query": "show sales numbers in an interactive report",
+  "skills": [
+   "visualisation"
+  ]
+ },
+ {
+  "query": "store the information of my application",
+  "skills": [
+   "databases"
+  ]
+ },
+ {
+  "query": "move huge amounts of data every night",
+  "skills": [
+   "data-engineering"
+  ]
+ },
+ {
+  "query": "forecast house prices from past examples",
+  "skills": [
+   "machine-learning"
+  ]
+ },
+ {
+  "query": "group customers with similar behaviour",
+  "skills": [
+   "machine-learning"
+  ]
+ },
+ {
+  "query": "how artificial neurons learn",
+  "skills": [
+   "deep-learning",
+   "machine-learning"
+  ]
+ },
+ {
+  "query": "find out if customer reviews are happy or angry",
+  "skills": [
+   "nlp"
+  ]
+ },
+ {
+  "query": "make a computer understand what people write",
+  "skills": [
+   "nlp"
+  ]
+ },
+ {
+  "query": "recognise people and cars in pictures",
+  "skills": [
+   "computer-vision"
+  ]
+ },
+ {
+  "query": "how ChatGPT works inside",
+  "skills": [
+   "llm"
+  ]
+ },
+ {
+  "query": "adapt an open model to my own task",
+  "skills": [
+   "llm"
+  ]
+ },
+ {
+  "query": "ask questions to my PDF files with AI",
+  "skills": [
+   "llm-apps",
+   "llm"
+  ]
+ },
+ {
+  "query": "propose the next video a viewer will like",
+  "skills": [
+   "recommenders"
+  ]
+ },
+ {
+  "query": "a robot that learns from rewards",
+  "skills": [
+   "reinforcement-learning"
+  ]
+ },
+ {
+  "query": "keep a model healthy after it goes live",
+  "skills": [
+   "mlops"
+  ]
+ },
+ {
+  "query": "design the look of a website with style sheets",
+  "skills": [
+   "html-css"
+  ]
+ },
+ {
+  "query": "add buttons that react to clicks on a page",
+  "skills": [
+   "javascript",
+   "html-css"
+  ]
+ },
+ {
+  "query": "build a single page interface for a web app",
+  "skills": [
+   "react",
+   "javascript"
+  ]
+ },
+ {
+  "query": "let two programs exchange data over the internet",
+  "skills": [
+   "rest-api"
+  ]
+ },
+ {
+  "query": "create a whole website with server and client",
+  "skills": [
+   "full-stack"
+  ]
+ },
+ {
+  "query": "how computers talk to each other",
+  "skills": [
+   "networking"
+  ]
+ },
+ {
+  "query": "package software so it runs the same everywhere",
+  "skills": [
+   "docker"
+  ]
+ },
+ {
+  "query": "rent servers instead of buying them",
+  "skills": [
+   "cloud-basics"
+  ]
+ },
+ {
+  "query": "release new versions automatically and often",
+  "skills": [
+   "ci-cd"
+  ]
+ },
+ {
+  "query": "manage hundreds of containers",
+  "skills": [
+   "kubernetes"
+  ]
+ },
+ {
+  "query": "protect a company from hackers",
+  "skills": [
+   "security-basics"
+  ]
+ },
+ {
+  "query": "write code that attackers cannot break",
+  "skills": [
+   "web-security"
+  ]
+ },
+ {
+  "query": "keep messages secret with maths",
+  "skills": [
+   "cryptography"
+  ]
+ },
+ {
+  "query": "test the defences of a system by attacking it",
+  "skills": [
+   "pen-testing",
+   "security-basics"
+  ]
+ },
+ {
+  "query": "learn what customers really need",
+  "skills": [
+   "user-research",
+   "product"
+  ]
+ },
+ {
+  "query": "make apps pleasant and easy to use",
+  "skills": [
+   "ui-design",
+   "user-research"
+  ]
+ },
+ {
+  "query": "sketch an app before building it",
+  "skills": [
+   "prototyping"
+  ]
+ },
+ {
+  "query": "lead a team that delivers software in short cycles",
+  "skills": [
+   "product"
+  ]
+ }
+]

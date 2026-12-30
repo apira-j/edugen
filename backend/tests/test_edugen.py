@@ -113,6 +113,18 @@ def test_a_lost_profile_can_be_sent_back(client):
     assert profile["days"] == ["2026-12-28", "2026-12-29"]
 
 
+def test_demo_fills_every_page(client):
+    today = datetime.now(timezone.utc).date()
+    demo = client.post(f"/api/demo/{today}").json()
+    assert demo["completed"] == api.DEMO["completed"]  # every course still exists
+    assert today.isoformat() in demo["days"]
+    path = get(client, demo, "path")
+    assert path["name"] == "AI engineer" and path["have"] and path["steps"]
+    assert get(client, demo, "recommendations")
+    assert client.post(f"/api/demo/{today}").json()["id"] != demo["id"]  # visitors do not share a profile
+    assert client.post("/api/demo/2020-01-01").status_code == 422
+
+
 def test_profile_can_be_changed_and_keeps_progress(client):
     profile = new_profile(client, completed=["python"], days=[date.today().isoformat()])
     changed = client.put(f"/api/profiles/{profile['id']}", json={"interests": ["web"], "known": ["git"]}).json()
@@ -122,10 +134,23 @@ def test_profile_can_be_changed_and_keeps_progress(client):
 def test_search_and_filters(client):
     found = client.get("/api/courses", params={"search": "docker container"}).json()
     assert "docker" in found["courses"][0]["teaches"]
-    assert client.get("/api/courses", params={"search": "zzzz"}).json()["total"] == 0
+    assert client.get("/api/courses", params={"search": "football"}).json()["total"] == 0
     everything = client.get("/api/courses", params={"skill": "deep-learning"}).json()["total"]
     courses_only = client.get("/api/courses", params={"skill": "deep-learning", "projects": False}).json()
     assert 0 < courses_only["total"] < everything
+
+
+def test_search_understands_other_words(client):
+    """These sentences share few or no words with the right courses."""
+    for sentence, skill in (("spot cars in photographs", "computer-vision"), ("beginner coding lessons", "python")):
+        found = client.get("/api/courses", params={"search": sentence}).json()["courses"][:5]
+        assert any(skill in course["teaches"] for course in found), sentence
+
+
+def test_empty_and_strange_texts_do_not_crash(client):
+    for text in ("", "   ", "🌳", "\u0000", "a" * 300):
+        assert client.get("/api/courses", params={"search": text}).status_code == 200
+        get(client, new_profile(client, about=text), "recommendations")
 
 
 def test_starts_again_with_the_same_database(tmp_path, monkeypatch):

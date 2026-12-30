@@ -28,20 +28,38 @@ export default function App() {
   const [tab, setTab] = useState("courses");
   const [skill, setSkill] = useState(""); // the filter of "All courses"
   const [ad, setAd] = useState(""); // the job ad, kept while changing tabs
+  const [demo, setDemo] = useState(storage.isDemo); // a profile with made-up progress
   const [error, setError] = useState("");
 
   useEffect(() => {
     Promise.all([api.getCatalogue(), storage.loadProfile()])
-      .then(([data, found]) => {
-        setProfile(found);
+      .then(async ([data, found]) => {
+        // A link that ends with ?demo opens the demo, but never replaces a saved profile.
+        if (!found && new URLSearchParams(location.search).has("demo")) await startDemo();
+        else setProfile(found);
         setCatalogue(data);
       })
       .catch((problem) => setError(problem.message));
   }, []);
 
   useEffect(() => {
-    if (profile) storage.keepCopy(profile);
-  }, [profile]);
+    if (profile) storage.keepCopy(profile, demo);
+  }, [profile, demo]);
+
+  async function startDemo() {
+    const created = await api.createDemo(dayText());
+    setDemo(true);
+    setProfile(created);
+    setTab("path");
+  }
+
+  function leaveDemo() {
+    storage.forget();
+    setDemo(false);
+    setProfile(null);
+    setAd("");
+    setTab("courses");
+  }
 
   async function save(data) {
     setProfile(await (profile ? api.updateProfile(profile.id, data) : api.createProfile(data)));
@@ -69,7 +87,8 @@ export default function App() {
 
   const page = () => {
     if (!catalogue) return error ? null : <p className="text-soft">Loading… The first visit can take a minute.</p>;
-    if (!profile || tab === "profile") return <ProfileForm catalogue={catalogue} profile={profile} onSave={save} />;
+    if (!profile) return <ProfileForm key="new" catalogue={catalogue} profile={null} onSave={save} onDemo={startDemo} />;
+    if (tab === "profile") return <ProfileForm key="edit" catalogue={catalogue} profile={profile} onSave={save} />;
     const shared = { catalogue, profile, onOpen: study, onComplete: complete };
     if (tab === "path") return <LearningPath {...shared} />;
     if (tab === "job") return <JobMatch {...shared} ad={ad} onAd={setAd} />;
@@ -119,6 +138,14 @@ export default function App() {
           </>
         )}
       </header>
+      {demo && profile && (
+        <p className="mb-6 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-md bg-tint px-4 py-2.5">
+          This is a demo profile. Its progress is made up.
+          <button onClick={leaveDemo} className="font-semibold underline">
+            Create my own profile
+          </button>
+        </p>
+      )}
       {error && (
         <p role="alert" className="mb-4 rounded-md border border-line bg-card px-4 py-3">
           {error}

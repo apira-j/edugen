@@ -17,7 +17,7 @@ function Choice({ checked, onChange, children }) {
   );
 }
 
-export default function ProfileForm({ catalogue, profile, onSave }) {
+export default function ProfileForm({ catalogue, profile, onSave, onDemo }) {
   const [interests, setInterests] = useState(profile?.interests ?? []);
   const [known, setKnown] = useState(profile?.known ?? []);
   const [goal, setGoal] = useState(profile?.goal ?? null); // null: use the goal of the main interest
@@ -35,6 +35,15 @@ export default function ProfileForm({ catalogue, profile, onSave }) {
     }
   }
 
+  async function openDemo() {
+    setStatus("Opening the demo…");
+    try {
+      await onDemo();
+    } catch (problem) {
+      setStatus(problem.message);
+    }
+  }
+
   const main = catalogue.areas.find((area) => area.id === interests[0]);
   const skillName = (id) => catalogue.skills.find((skill) => skill.id === id).name;
 
@@ -45,6 +54,18 @@ export default function ProfileForm({ catalogue, profile, onSave }) {
         <p className="mt-2 max-w-prose text-soft">
           EduGen picks real courses and puts them in an order that starts from what you already know.
         </p>
+        {onDemo && (
+          <p className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
+            <button
+              type="button"
+              onClick={openDemo}
+              className="rounded-md border border-brand px-4 py-2 font-semibold text-brand hover:bg-tint"
+            >
+              Try a demo profile
+            </button>
+            <span className="text-soft">No form to fill in. You can start your own at any time.</span>
+          </p>
+        )}
       </div>
 
       <fieldset>
@@ -65,7 +86,7 @@ export default function ProfileForm({ catalogue, profile, onSave }) {
           {catalogue.areas.map((area) => (
             <div key={area.id} className="grid gap-2 sm:grid-cols-[11rem_1fr]">
               <span className="text-soft sm:pt-1.5">{area.name}</span>
-              <div className="flex flex-wrap gap-2 text-sm">
+              <div className="flex flex-wrap content-start gap-2 text-sm">
                 {catalogue.skills
                   .filter((skill) => skill.area === area.id)
                   .map((skill) => (

@@ -18,6 +18,7 @@ export const getCatalogue = () => call("/catalogue");
 export const getCourses = (filters) => call("/courses?" + new URLSearchParams(filters));
 export const getProfile = (id) => call(`/profiles/${id}`);
 export const createProfile = (data) => call("/profiles", "POST", data);
+export const createDemo = (day) => call(`/demo/${day}`, "POST");
 export const updateProfile = (id, data) => call(`/profiles/${id}`, "PUT", data);
 export const getRecommendations = (id) => call(`/profiles/${id}/recommendations`);
 export const getCompleted = (id) => call(`/profiles/${id}/completed`);

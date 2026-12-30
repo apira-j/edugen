@@ -2,3 +2,6 @@ fastapi
 uvicorn
 scikit-learn
 numpy
+wordllama==0.4.0.post1
+safetensors
+tokenizers<1

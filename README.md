@@ -4,7 +4,7 @@ Real courses in the right order, for people who want to work in AI.
 
 Choose a career, such as AI engineer, or paste a job ad. EduGen compares it with what you know and builds a path from 602 real courses. A daily streak and a tree that grows help you keep going.
 
-Demo: https://edugen-9fx7.onrender.com
+Demo: https://edugen-9fx7.onrender.com/?demo (opens with a sample profile, no sign-up)
 
 EduGen began as a project at ECE Paris (P15). This repository is a new version, written from scratch.
 
@@ -18,17 +18,31 @@ EduGen began as a project at ECE Paris (P15). This repository is a new version, 
 
 ## How the matching works
 
-Each course becomes a TF-IDF vector. TruncatedSVD groups related words into 100 topics. The two similarities are averaged.
+The search understands meaning, not only words. "Spot cars in photographs" finds courses on image processing and computer vision.
 
-33 test sentences, 602 courses. A course is right if it teaches the expected skill.
+- **Meaning (70%):** an embedding model, [WordLlama](https://github.com/dleemiller/WordLlama), turns each course and each search into 256 numbers. Similar meanings give similar numbers.
+- **Words (30%):** TF-IDF still helps with exact names such as Docker or React.
 
-| Mode | Top 1 | hit@5 | MRR@5 |
+The model has one vector per word piece and averages them. It is weaker than a full transformer, but it needs 16 MB and no PyTorch, so the whole app uses about 220 MB and runs on a free server.
+
+### Results
+
+44 sentences written before the embeddings were tried, and never used to choose a setting. A course is right if it teaches the expected skill.
+
+| Search | Top 1 | hit@5 | MRR@5 |
 |---|---|---|---|
-| tfidf | 0.48 | 0.73 | 0.57 |
-| svd | 0.48 | 0.64 | 0.54 |
-| hybrid | 0.52 | 0.70 | 0.58 |
+| TF-IDF | 0.30 | 0.52 | 0.38 |
+| TF-IDF + SVD (first version) | 0.23 | 0.43 | 0.30 |
+| Embeddings | 0.43 | 0.70 | 0.53 |
+| Embeddings + TF-IDF | 0.48 | 0.70 | 0.56 |
 
-The hybrid is slightly better for the first result and slightly worse for the top 5, so there is no clear winner. Both fail when a sentence uses other words than the course, such as "learn to code with no experience". Sentence embeddings are the next thing to test. The sentences were written with AI help. Run it with `python -m eval.run` in `backend`.
+Top 1: a right course comes first. hit@5: a right course is in the first five.
+
+The settings were chosen on 33 other sentences, where the final version reaches 0.73 and 0.85. All sentences and their expected skills were written with AI help. Run it with `python -m eval.run` in `backend`.
+
+### What still fails
+
+Sentences where no single word points to the answer. "Rent servers instead of buying them" does not find cloud courses, and "how ChatGPT works inside" does not find language model courses. The average of the words loses the order and the context. A small transformer is the next thing to test.
 
 ## Data
 
@@ -41,7 +55,7 @@ To import again, put `Coursera.csv` in `backend/data/raw/` and run `python -m to
 
 ## Run it
 
-You need Python 3.13 and Node 22.
+You need Python 3.12 or 3.13 (the embedding package does not support 3.14 yet) and Node 22 or newer.
 
 ```bash
 cd frontend
@@ -56,12 +70,13 @@ uvicorn app.api:app
 
 Open http://localhost:8000. While changing the frontend, also run `npm run dev` in `frontend` and open the address it shows.
 
-Tests: `pytest` in `backend` (74 tests), `npm test` in `frontend` (10 tests).
+Tests: `pytest` in `backend` (77 tests), `npm test` in `frontend` (12 tests).
 
 ## Limits
 
 - There is no login. The profile belongs to one browser. The browser keeps a copy, so the streak survives when free hosting erases the database.
 - Opening a course counts as a day of learning. The app cannot know if you really studied.
+- Search by meaning works in English only. Job match reads English and French.
 - Job match looks for a list of words. It does not understand "no Python needed".
 
 ## Project structure
@@ -69,7 +84,8 @@ Tests: `pytest` in `backend` (74 tests), `npm test` in `frontend` (10 tests).
 | File | Job |
 |---|---|
 | `backend/app/graph.py` | Prerequisites, learning path, skills in a job ad |
-| `backend/app/recommender.py` | TF-IDF, SVD and ranking |
+| `backend/app/recommender.py` | Similarity and ranking |
+| `backend/app/embeddings.py` | Text to vector |
 | `backend/app/db.py` | SQLite tables and profiles |
 | `backend/app/api.py` | FastAPI routes |
 | `backend/data/` | Courses, skills, careers |

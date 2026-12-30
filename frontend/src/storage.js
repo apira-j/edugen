@@ -5,13 +5,23 @@ import * as api from "./api.js";
 
 const KEY = "edugen";
 
-export function keepCopy(profile) {
+export function keepCopy(profile, demo = false) {
   try {
-    localStorage.setItem(KEY, JSON.stringify(profile));
+    localStorage.setItem(KEY, JSON.stringify({ ...profile, demo }));
   } catch {
     // Private browsing: the profile is lost when the page closes.
   }
 }
+
+export function forget() {
+  try {
+    localStorage.removeItem(KEY);
+  } catch {
+    // Nothing was kept.
+  }
+}
+
+export const isDemo = () => Boolean(readCopy()?.demo);
 
 function readCopy() {
   try {

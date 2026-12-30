@@ -1,12 +1,17 @@
-"""Finds the courses that fit a person: text similarity plus how ready they are to start."""
+"""Finds the courses that fit a person: text similarity, goal, prerequisites and rating."""
+
+from collections import Counter
 
 import numpy as np
 from sklearn.decomposition import TruncatedSVD
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.preprocessing import normalize
 
-TOPICS = 24  # number of topics kept by the SVD
+from app.graph import AVERAGE
+
+TOPICS = 100  # number of topics kept by the SVD
 MODES = ("tfidf", "svd", "hybrid")
+CLOSE = 0.15  # similarity from which a course counts as close to the free text
 
 
 class Recommender:
@@ -21,11 +26,9 @@ class Recommender:
         self.topics = normalize(self.svd.fit_transform(self.tfidf))
 
     def _text(self, course):
-        skills = [self.graph.skills[skill] for skill in course["teaches"]]
-        areas = [self.graph.areas[skill["area"]]["name"] for skill in skills]
-        names = [skill["name"] for skill in skills]
-        # The title and the skill names say more than the description, so they count twice.
-        return " ".join([course["title"]] * 2 + names * 2 + areas + [course["description"]])
+        # The title says more than the description, so it counts twice.
+        names = [self.graph.skills[skill]["name"] for skill in course["teaches"]]
+        return " ".join([course["title"]] * 2 + names + [course["description"]])
 
     def similarity(self, query, mode="hybrid", weight=0.5):
         """One score per course. weight is the share of the SVD score in the hybrid mode."""
@@ -33,33 +36,47 @@ class Recommender:
         words = (self.tfidf @ vector.T).toarray().ravel()
         projected = self.svd.transform(vector)
         length = np.linalg.norm(projected)
-        topics = self.topics @ (projected / length).ravel() if length else np.zeros(len(self.courses))
+        topics = self.topics @ (projected / length).ravel() if length > 1e-9 else np.zeros(len(self.courses))
         topics = np.clip(topics, 0, 1)
         return {"tfidf": words, "svd": topics, "hybrid": (1 - weight) * words + weight * topics}[mode]
 
-    def search(self, query, limit=10, mode="hybrid"):
+    def search(self, query, limit=None, mode="hybrid"):
         scores = self.similarity(query, mode)
-        order = np.argsort(-scores, kind="stable")[:limit]
-        return [self.courses[index] for index in order if scores[index] > 0]
+        order = np.argsort(-scores, kind="stable")
+        return [self.courses[index] for index in order if scores[index] > 0.05][:limit]
 
-    def recommend(self, interests, text, known, completed, limit=9):
-        """Rank the courses that teach something new, in the chosen areas or close to the free text."""
+    def recommend(self, profile, goals, limit=12, per_skill=2):
+        """Rank the courses that teach something new, with at most per_skill courses for one skill."""
+        known, needed = set(profile["skills"]), set(self.graph.to_learn(goals, set(profile["skills"])))
+        text = profile["about"]
         similarity = self.similarity(text) if text else np.zeros(len(self.courses))
         results = []
         for course, score in zip(self.courses, similarity):
-            new_skills = [skill for skill in course["teaches"] if skill not in known]
-            if not new_skills or course["id"] in completed:
+            if course["id"] in profile["completed"] or set(course["teaches"]) <= known:
                 continue
-            areas = {self.graph.skills[skill]["area"] for skill in course["teaches"]}
-            in_area = bool(areas & set(interests))
-            if not in_area and score < 0.15:
+            in_area = any(self.graph.skills[skill]["area"] in profile["interests"] for skill in course["teaches"])
+            for_goal = bool(needed & set(course["teaches"]))
+            if not in_area and not for_goal and score < CLOSE:
                 continue
-            needed = self.graph.direct_requirements(course["teaches"])
-            missing = [skill for skill in needed if skill not in known]
-            ready = 1 - len(missing) / len(needed) if needed else 1.0
-            level = 1 - (course["level"] - 1) / 2  # easier first when everything else is equal
-            total = 0.45 * score + 0.25 * in_area + 0.25 * ready + 0.05 * level
-            results.append(
-                {**course, "score": round(float(total), 3), "missing": missing, "matches_text": bool(score >= 0.15)}
+            requirements = self.graph.direct_requirements(course["teaches"])
+            missing = [skill for skill in requirements if skill not in known]
+            ready = 1 - len(missing) / len(requirements) if requirements else 1.0
+            total = (
+                0.35 * score
+                + 0.20 * for_goal
+                + 0.15 * in_area
+                + 0.30 * ready
+                + 0.10 * ((course["rating"] or AVERAGE) - 4)  # 4.0 stars gives 0, 5.0 gives 0.10
+                + 0.05 * course["start"]
+                - 0.05 * course["project"]
+                - 0.03 * (course["level"] - 1)
             )
-        return sorted(results, key=lambda item: (-item["score"], item["title"]))[:limit]
+            result = {"score": round(float(total), 3), "missing": missing, "for_goal": for_goal}
+            results.append({**course, **result, "matches_text": bool(score >= CLOSE)})
+
+        chosen, count = [], Counter()
+        for course in sorted(results, key=lambda item: (-item["score"], item["title"])):
+            if all(count[skill] < per_skill for skill in course["teaches"]):
+                chosen.append(course)
+                count.update(course["teaches"])
+        return chosen[:limit]

@@ -68,7 +68,8 @@
  {
   "query": "connect a chatbot to my own documents",
   "skills": [
-   "llm-apps"
+   "llm-apps",
+   "llm"
   ]
  },
  {
@@ -90,21 +91,9 @@
   ]
  },
  {
-  "query": "add types to my front-end code",
-  "skills": [
-   "typescript"
-  ]
- },
- {
   "query": "create user interfaces from components",
   "skills": [
    "react"
-  ]
- },
- {
-  "query": "build a web service in Python",
-  "skills": [
-   "rest-api"
   ]
  },
  {
@@ -162,12 +151,6 @@
   ]
  },
  {
-  "query": "make a site usable for blind people",
-  "skills": [
-   "accessibility"
-  ]
- },
- {
   "query": "decide what to build next",
   "skills": [
    "product"
@@ -178,6 +161,7 @@
   "skills": [
    "machine-learning",
    "deep-learning",
+   "llm",
    "llm-apps"
   ]
  },
@@ -186,14 +170,37 @@
   "skills": [
    "javascript",
    "react",
-   "html-css",
-   "typescript"
+   "html-css"
   ]
  },
  {
   "query": "automate server jobs",
   "skills": [
    "linux"
+  ]
+ },
+ {
+  "query": "build a REST API with FastAPI",
+  "skills": [
+   "rest-api"
+  ]
+ },
+ {
+  "query": "fine-tune an open language model",
+  "skills": [
+   "llm"
+  ]
+ },
+ {
+  "query": "process big data with Spark",
+  "skills": [
+   "data-engineering"
+  ]
+ },
+ {
+  "query": "teach an agent by trial and error",
+  "skills": [
+   "reinforcement-learning"
   ]
  }
 ]

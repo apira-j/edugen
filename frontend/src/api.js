@@ -15,10 +15,14 @@ async function call(path, method = "GET", body) {
 }
 
 export const getCatalogue = () => call("/catalogue");
-export const getCourses = () => call("/courses");
+export const getCourses = (filters) => call("/courses?" + new URLSearchParams(filters));
 export const getProfile = (id) => call(`/profiles/${id}`);
-export const saveProfile = (data, id) => (id ? call(`/profiles/${id}`, "PUT", data) : call("/profiles", "POST", data));
+export const createProfile = (data) => call("/profiles", "POST", data);
+export const updateProfile = (id, data) => call(`/profiles/${id}`, "PUT", data);
 export const getRecommendations = (id) => call(`/profiles/${id}/recommendations`);
+export const getCompleted = (id) => call(`/profiles/${id}/completed`);
 export const getPath = (id, goal) => call(`/profiles/${id}/path` + (goal ? `?goal=${goal}` : ""));
+export const matchJob = (id, text) => call(`/profiles/${id}/match`, "POST", { text });
+export const addDay = (id, day) => call(`/profiles/${id}/days/${day}`, "PUT");
 export const setCompleted = (id, course, done) =>
   call(`/profiles/${id}/completed/${course}`, done ? "PUT" : "DELETE");

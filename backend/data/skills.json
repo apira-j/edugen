@@ -1,14 +1,19 @@
 {
  "areas": [
   {
-   "id": "programming",
-   "name": "Programming",
-   "goal": "algorithms"
+   "id": "ai",
+   "name": "Artificial intelligence",
+   "goal": "machine-learning"
   },
   {
    "id": "data",
-   "name": "Data and machine learning",
-   "goal": "machine-learning"
+   "name": "Data",
+   "goal": "data-engineering"
+  },
+  {
+   "id": "programming",
+   "name": "Programming",
+   "goal": "algorithms"
   },
   {
    "id": "web",
@@ -17,7 +22,7 @@
   },
   {
    "id": "cloud",
-   "name": "Cloud and DevOps",
+   "name": "Cloud",
    "goal": "kubernetes"
   },
   {
@@ -31,12 +36,104 @@
    "goal": "prototyping"
   }
  ],
+ "careers": [
+  {
+   "id": "ai-engineer",
+   "name": "AI engineer",
+   "about": "Builds applications with language models",
+   "skills": [
+    "python",
+    "git",
+    "rest-api",
+    "docker",
+    "machine-learning",
+    "deep-learning",
+    "llm",
+    "llm-apps",
+    "cloud-basics"
+   ]
+  },
+  {
+   "id": "ml-engineer",
+   "name": "Machine learning engineer",
+   "about": "Trains models and runs them in production",
+   "skills": [
+    "python",
+    "git",
+    "sql",
+    "machine-learning",
+    "deep-learning",
+    "docker",
+    "ci-cd",
+    "cloud-basics",
+    "mlops"
+   ]
+  },
+  {
+   "id": "data-scientist",
+   "name": "Data scientist",
+   "about": "Answers questions with data and models",
+   "skills": [
+    "python",
+    "sql",
+    "statistics",
+    "pandas",
+    "visualisation",
+    "machine-learning"
+   ]
+  },
+  {
+   "id": "data-engineer",
+   "name": "Data engineer",
+   "about": "Moves and prepares data at scale",
+   "skills": [
+    "python",
+    "git",
+    "sql",
+    "databases",
+    "linux",
+    "docker",
+    "data-engineering",
+    "cloud-basics"
+   ]
+  },
+  {
+   "id": "nlp-engineer",
+   "name": "NLP engineer",
+   "about": "Works with text and language models",
+   "skills": [
+    "python",
+    "git",
+    "machine-learning",
+    "deep-learning",
+    "nlp",
+    "llm"
+   ]
+  },
+  {
+   "id": "full-stack-developer",
+   "name": "Full-stack developer",
+   "about": "Builds complete web applications",
+   "skills": [
+    "git",
+    "html-css",
+    "javascript",
+    "react",
+    "rest-api",
+    "databases",
+    "full-stack"
+   ]
+  }
+ ],
  "skills": [
   {
    "id": "python",
    "name": "Python basics",
    "area": "programming",
-   "requires": []
+   "requires": [],
+   "words": [
+    "python"
+   ]
   },
   {
    "id": "oop",
@@ -44,6 +141,11 @@
    "area": "programming",
    "requires": [
     "python"
+   ],
+   "words": [
+    "oop",
+    "object oriented programming",
+    "object-oriented programming"
    ]
   },
   {
@@ -52,13 +154,23 @@
    "area": "programming",
    "requires": [
     "python"
+   ],
+   "words": [
+    "algorithms",
+    "data structures"
    ]
   },
   {
    "id": "git",
    "name": "Git",
    "area": "programming",
-   "requires": []
+   "requires": [],
+   "words": [
+    "git",
+    "github",
+    "gitlab",
+    "version control"
+   ]
   },
   {
    "id": "testing",
@@ -66,98 +178,291 @@
    "area": "programming",
    "requires": [
     "python"
+   ],
+   "words": [
+    "pytest",
+    "unit tests",
+    "unit testing",
+    "automated testing",
+    "test automation",
+    "tests unitaires"
+   ]
+  },
+  {
+   "id": "linux",
+   "name": "Linux command line",
+   "area": "programming",
+   "requires": [],
+   "words": [
+    "linux",
+    "bash",
+    "unix"
    ]
   },
   {
    "id": "sql",
    "name": "SQL",
    "area": "data",
-   "requires": []
+   "requires": [],
+   "words": [
+    "sql",
+    "postgresql",
+    "mysql"
+   ]
   },
   {
    "id": "statistics",
    "name": "Statistics",
    "area": "data",
-   "requires": []
+   "requires": [],
+   "words": [
+    "statistics",
+    "statistical",
+    "probability",
+    "a/b testing",
+    "statistiques"
+   ]
   },
   {
    "id": "linear-algebra",
    "name": "Linear algebra",
    "area": "data",
-   "requires": []
+   "requires": [],
+   "words": [
+    "linear algebra"
+   ]
   },
   {
    "id": "pandas",
-   "name": "Data analysis with pandas",
+   "name": "Data analysis with Python",
    "area": "data",
    "requires": [
     "python"
+   ],
+   "words": [
+    "pandas",
+    "numpy",
+    "data analysis",
+    "analyse de données"
    ]
   },
   {
    "id": "visualisation",
    "name": "Data visualisation",
    "area": "data",
+   "requires": [],
+   "words": [
+    "data visualization",
+    "data visualisation",
+    "dashboards",
+    "tableau",
+    "power bi",
+    "matplotlib",
+    "visualisation de données"
+   ]
+  },
+  {
+   "id": "databases",
+   "name": "Databases",
+   "area": "data",
    "requires": [
-    "pandas"
+    "sql"
+   ],
+   "words": [
+    "databases",
+    "nosql",
+    "mongodb",
+    "data modeling",
+    "bases de données",
+    "base de données"
+   ]
+  },
+  {
+   "id": "data-engineering",
+   "name": "Data engineering",
+   "area": "data",
+   "requires": [
+    "sql",
+    "python"
+   ],
+   "words": [
+    "data engineering",
+    "etl",
+    "spark",
+    "pyspark",
+    "airflow",
+    "kafka",
+    "databricks",
+    "data pipelines",
+    "big data"
    ]
   },
   {
    "id": "machine-learning",
    "name": "Machine learning",
-   "area": "data",
+   "area": "ai",
    "requires": [
     "pandas",
     "statistics",
     "linear-algebra"
+   ],
+   "words": [
+    "machine learning",
+    "ml",
+    "scikit-learn",
+    "sklearn",
+    "xgboost",
+    "apprentissage automatique"
    ]
   },
   {
    "id": "deep-learning",
    "name": "Deep learning",
-   "area": "data",
+   "area": "ai",
    "requires": [
     "machine-learning"
+   ],
+   "words": [
+    "deep learning",
+    "neural networks",
+    "pytorch",
+    "tensorflow",
+    "keras",
+    "apprentissage profond",
+    "réseaux de neurones"
    ]
   },
   {
    "id": "nlp",
    "name": "Language processing",
-   "area": "data",
+   "area": "ai",
    "requires": [
     "machine-learning"
-   ]
-  },
-  {
-   "id": "llm-apps",
-   "name": "Apps with language models",
-   "area": "data",
-   "requires": [
+   ],
+   "words": [
     "nlp",
-    "rest-api"
+    "natural language processing",
+    "text classification",
+    "spacy",
+    "embeddings",
+    "traitement du langage"
    ]
   },
   {
    "id": "computer-vision",
    "name": "Computer vision",
-   "area": "data",
+   "area": "ai",
    "requires": [
     "deep-learning"
+   ],
+   "words": [
+    "computer vision",
+    "opencv",
+    "image recognition",
+    "object detection",
+    "vision par ordinateur"
+   ]
+  },
+  {
+   "id": "llm",
+   "name": "Large language models",
+   "area": "ai",
+   "requires": [
+    "nlp"
+   ],
+   "words": [
+    "llm",
+    "llms",
+    "large language models",
+    "transformers",
+    "hugging face",
+    "huggingface",
+    "fine-tuning",
+    "lora",
+    "generative ai",
+    "genai",
+    "gpt",
+    "mistral",
+    "prompt engineering",
+    "ia générative"
+   ]
+  },
+  {
+   "id": "llm-apps",
+   "name": "RAG and AI agents",
+   "area": "ai",
+   "requires": [
+    "llm",
+    "rest-api"
+   ],
+   "words": [
+    "rag",
+    "retrieval augmented generation",
+    "retrieval-augmented generation",
+    "langchain",
+    "langgraph",
+    "llamaindex",
+    "ai agents",
+    "agentic",
+    "mcp",
+    "vector database",
+    "vector databases",
+    "chatbot",
+    "chatbots"
    ]
   },
   {
    "id": "recommenders",
    "name": "Recommendation systems",
-   "area": "data",
+   "area": "ai",
    "requires": [
     "machine-learning"
+   ],
+   "words": [
+    "recommendation systems",
+    "recommender systems",
+    "recommender"
+   ]
+  },
+  {
+   "id": "reinforcement-learning",
+   "name": "Reinforcement learning",
+   "area": "ai",
+   "requires": [
+    "machine-learning"
+   ],
+   "words": [
+    "reinforcement learning"
+   ]
+  },
+  {
+   "id": "mlops",
+   "name": "MLOps",
+   "area": "ai",
+   "requires": [
+    "machine-learning",
+    "docker"
+   ],
+   "words": [
+    "mlops",
+    "mlflow",
+    "kubeflow",
+    "model deployment",
+    "model monitoring",
+    "sagemaker",
+    "vertex ai"
    ]
   },
   {
    "id": "html-css",
    "name": "HTML and CSS",
    "area": "web",
-   "requires": []
+   "requires": [],
+   "words": [
+    "html",
+    "css",
+    "tailwind"
+   ]
   },
   {
    "id": "javascript",
@@ -165,14 +470,10 @@
    "area": "web",
    "requires": [
     "html-css"
-   ]
-  },
-  {
-   "id": "typescript",
-   "name": "TypeScript",
-   "area": "web",
-   "requires": [
-    "javascript"
+   ],
+   "words": [
+    "javascript",
+    "typescript"
    ]
   },
   {
@@ -181,6 +482,12 @@
    "area": "web",
    "requires": [
     "javascript"
+   ],
+   "words": [
+    "react",
+    "reactjs",
+    "react.js",
+    "next.js"
    ]
   },
   {
@@ -189,14 +496,15 @@
    "area": "web",
    "requires": [
     "python"
-   ]
-  },
-  {
-   "id": "databases",
-   "name": "Database design",
-   "area": "web",
-   "requires": [
-    "sql"
+   ],
+   "words": [
+    "rest api",
+    "rest apis",
+    "api",
+    "apis",
+    "fastapi",
+    "flask",
+    "django"
    ]
   },
   {
@@ -207,19 +515,22 @@
     "react",
     "rest-api",
     "databases"
+   ],
+   "words": [
+    "full stack",
+    "full-stack",
+    "fullstack"
    ]
-  },
-  {
-   "id": "linux",
-   "name": "Linux command line",
-   "area": "cloud",
-   "requires": []
   },
   {
    "id": "networking",
    "name": "Networking",
    "area": "cloud",
-   "requires": []
+   "requires": [],
+   "words": [
+    "networking",
+    "tcp/ip"
+   ]
   },
   {
    "id": "docker",
@@ -227,14 +538,24 @@
    "area": "cloud",
    "requires": [
     "linux"
+   ],
+   "words": [
+    "docker",
+    "containers",
+    "containerization"
    ]
   },
   {
    "id": "cloud-basics",
    "name": "Cloud basics",
    "area": "cloud",
-   "requires": [
-    "networking"
+   "requires": [],
+   "words": [
+    "aws",
+    "azure",
+    "gcp",
+    "google cloud",
+    "cloud"
    ]
   },
   {
@@ -242,9 +563,17 @@
    "name": "Continuous delivery",
    "area": "cloud",
    "requires": [
-    "git",
-    "docker",
-    "testing"
+    "git"
+   ],
+   "words": [
+    "ci/cd",
+    "continuous integration",
+    "continuous delivery",
+    "github actions",
+    "gitlab ci",
+    "jenkins",
+    "devops",
+    "intégration continue"
    ]
   },
   {
@@ -254,33 +583,36 @@
    "requires": [
     "docker",
     "cloud-basics"
-   ]
-  },
-  {
-   "id": "mlops",
-   "name": "MLOps",
-   "area": "cloud",
-   "requires": [
-    "machine-learning",
-    "docker",
-    "ci-cd"
+   ],
+   "words": [
+    "kubernetes",
+    "k8s"
    ]
   },
   {
    "id": "security-basics",
    "name": "Security basics",
    "area": "security",
-   "requires": [
-    "networking"
+   "requires": [],
+   "words": [
+    "cybersecurity",
+    "cyber security",
+    "information security",
+    "gdpr",
+    "cybersécurité"
    ]
   },
   {
    "id": "web-security",
-   "name": "Web security",
+   "name": "Application security",
    "area": "security",
    "requires": [
-    "security-basics",
-    "rest-api"
+    "security-basics"
+   ],
+   "words": [
+    "application security",
+    "owasp",
+    "secure coding"
    ]
   },
   {
@@ -288,7 +620,11 @@
    "name": "Cryptography",
    "area": "security",
    "requires": [
-    "algorithms"
+    "security-basics"
+   ],
+   "words": [
+    "cryptography",
+    "encryption"
    ]
   },
   {
@@ -296,21 +632,36 @@
    "name": "Penetration testing",
    "area": "security",
    "requires": [
-    "web-security",
-    "linux"
+    "security-basics",
+    "networking"
+   ],
+   "words": [
+    "penetration testing",
+    "pentest",
+    "ethical hacking"
    ]
   },
   {
    "id": "user-research",
    "name": "User research",
    "area": "design",
-   "requires": []
+   "requires": [],
+   "words": [
+    "user research",
+    "usability"
+   ]
   },
   {
    "id": "ui-design",
    "name": "Interface design",
    "area": "design",
-   "requires": []
+   "requires": [],
+   "words": [
+    "ui",
+    "ux",
+    "ui/ux",
+    "interface design"
+   ]
   },
   {
    "id": "prototyping",
@@ -318,23 +669,23 @@
    "area": "design",
    "requires": [
     "ui-design"
-   ]
-  },
-  {
-   "id": "accessibility",
-   "name": "Accessibility",
-   "area": "design",
-   "requires": [
-    "html-css",
-    "ui-design"
+   ],
+   "words": [
+    "figma",
+    "prototyping",
+    "wireframes"
    ]
   },
   {
    "id": "product",
    "name": "Product management",
    "area": "design",
-   "requires": [
-    "user-research"
+   "requires": [],
+   "words": [
+    "product management",
+    "agile",
+    "scrum",
+    "product owner"
    ]
   }
  ]

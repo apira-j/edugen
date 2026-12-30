@@ -1,0 +1,170 @@
+[
+ {
+  "title": "Generative AI with Large Language Models",
+  "provider": "DeepLearning.AI and AWS",
+  "level": 2,
+  "rating": null,
+  "url": "https://www.coursera.org/learn/generative-ai-with-llms",
+  "teaches": [
+   "llm"
+  ],
+  "description": "How language models are trained, fine-tuned and used in applications.",
+  "project": false,
+  "source": "added by hand",
+  "id": "generative-ai-with-llms"
+ },
+ {
+  "title": "Generative AI for Everyone",
+  "provider": "DeepLearning.AI",
+  "level": 1,
+  "rating": null,
+  "url": "https://www.coursera.org/learn/generative-ai-for-everyone",
+  "teaches": [
+   "llm"
+  ],
+  "description": "What generative AI can and cannot do, explained by Andrew Ng.",
+  "project": false,
+  "source": "added by hand",
+  "id": "generative-ai-for-everyone"
+ },
+ {
+  "title": "Large Language Models with Hugging Face",
+  "provider": "Pragmatic AI Labs",
+  "level": 2,
+  "rating": null,
+  "url": "https://www.coursera.org/learn/llms-hugging-face",
+  "teaches": [
+   "llm"
+  ],
+  "description": "Find, run and deploy open models from the Hugging Face Hub.",
+  "project": false,
+  "source": "added by hand",
+  "id": "llms-hugging-face"
+ },
+ {
+  "title": "LLM Course",
+  "provider": "Maxime Labonne",
+  "level": 3,
+  "rating": null,
+  "url": "https://github.com/mlabonne/llm-course",
+  "teaches": [
+   "llm"
+  ],
+  "description": "Free roadmaps and Colab notebooks: fine-tuning, quantization and building with language models.",
+  "project": false,
+  "source": "added by hand",
+  "id": "llm-course"
+ },
+ {
+  "title": "LLM Zoomcamp",
+  "provider": "DataTalks.Club",
+  "level": 2,
+  "rating": null,
+  "url": "https://github.com/DataTalksClub/llm-zoomcamp",
+  "teaches": [
+   "llm-apps"
+  ],
+  "description": "Free course: build an assistant that answers questions from your own documents, with RAG and evaluation.",
+  "project": false,
+  "source": "added by hand",
+  "id": "llm-zoomcamp"
+ },
+ {
+  "title": "MLOps Zoomcamp",
+  "provider": "DataTalks.Club",
+  "level": 2,
+  "rating": null,
+  "url": "https://github.com/DataTalksClub/mlops-zoomcamp",
+  "teaches": [
+   "mlops"
+  ],
+  "description": "Free course: experiment tracking, pipelines, deployment and monitoring of models.",
+  "project": false,
+  "source": "added by hand",
+  "id": "mlops-zoomcamp"
+ },
+ {
+  "title": "Machine Learning Zoomcamp",
+  "provider": "DataTalks.Club",
+  "level": 1,
+  "rating": null,
+  "url": "https://github.com/DataTalksClub/machine-learning-zoomcamp",
+  "teaches": [
+   "machine-learning"
+  ],
+  "description": "Free course: train models and put them online as web services.",
+  "project": false,
+  "source": "added by hand",
+  "id": "machine-learning-zoomcamp"
+ },
+ {
+  "title": "Data Engineering Zoomcamp",
+  "provider": "DataTalks.Club",
+  "level": 2,
+  "rating": null,
+  "url": "https://github.com/DataTalksClub/data-engineering-zoomcamp",
+  "teaches": [
+   "data-engineering"
+  ],
+  "description": "Free course: build a complete data pipeline with Docker, SQL and Spark.",
+  "project": false,
+  "source": "added by hand",
+  "id": "data-engineering-zoomcamp"
+ },
+ {
+  "title": "Supervised Machine Learning: Regression and Classification",
+  "provider": "DeepLearning.AI and Stanford",
+  "level": 1,
+  "rating": null,
+  "url": "https://www.coursera.org/learn/machine-learning",
+  "teaches": [
+   "machine-learning"
+  ],
+  "description": "Andrew Ng's first machine learning course: linear and logistic regression in Python.",
+  "project": false,
+  "source": "added by hand",
+  "id": "machine-learning"
+ },
+ {
+  "title": "Full Stack Open",
+  "provider": "University of Helsinki",
+  "level": 2,
+  "rating": null,
+  "url": "https://fullstackopen.com/en/",
+  "teaches": [
+   "full-stack"
+  ],
+  "description": "Free course on modern web development: React, a server, a database and testing.",
+  "project": false,
+  "source": "added by hand",
+  "id": "full-stack-open"
+ },
+ {
+  "title": "FastAPI Tutorial",
+  "provider": "FastAPI documentation",
+  "level": 1,
+  "rating": null,
+  "url": "https://fastapi.tiangolo.com/tutorial/",
+  "teaches": [
+   "rest-api"
+  ],
+  "description": "The official step-by-step guide to building an API in Python.",
+  "project": false,
+  "source": "added by hand",
+  "id": "fastapi-tutorial"
+ },
+ {
+  "title": "Get Started with Docker",
+  "provider": "Docker documentation",
+  "level": 1,
+  "rating": null,
+  "url": "https://docs.docker.com/get-started/",
+  "teaches": [
+   "docker"
+  ],
+  "description": "The official introduction: build, run and share your first container.",
+  "project": false,
+  "source": "added by hand",
+  "id": "docker-get-started"
+ }
+]

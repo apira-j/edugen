@@ -1,5 +1,7 @@
 import { useState } from "react";
 
+import GoalOptions from "./GoalOptions.jsx";
+
 const toggle = (list, item) => (list.includes(item) ? list.filter((other) => other !== item) : [...list, item]);
 
 function Choice({ checked, onChange, children }) {
@@ -41,7 +43,7 @@ export default function ProfileForm({ catalogue, profile, onSave }) {
       <div>
         <h1 className="text-3xl font-bold tracking-tight">{profile ? "Your profile" : "What do you want to learn?"}</h1>
         <p className="mt-2 max-w-prose text-soft">
-          EduGen suggests courses and puts them in an order that starts from what you already know.
+          EduGen picks real courses and puts them in an order that starts from what you already know.
         </p>
       </div>
 
@@ -59,7 +61,7 @@ export default function ProfileForm({ catalogue, profile, onSave }) {
 
       <fieldset>
         <legend className="mb-2 font-semibold">Skills you already have</legend>
-        <div className="space-y-3">
+        <div className="grid gap-x-12 gap-y-4 xl:grid-cols-2">
           {catalogue.areas.map((area) => (
             <div key={area.id} className="grid gap-2 sm:grid-cols-[11rem_1fr]">
               <span className="text-soft sm:pt-1.5">{area.name}</span>
@@ -77,7 +79,7 @@ export default function ProfileForm({ catalogue, profile, onSave }) {
         </div>
       </fieldset>
 
-      <div className="grid gap-6 sm:grid-cols-2">
+      <div className="grid max-w-5xl gap-6 sm:grid-cols-2">
         <label className="block">
           <span className="mb-2 block font-semibold">Goal</span>
           <select
@@ -86,11 +88,7 @@ export default function ProfileForm({ catalogue, profile, onSave }) {
             className="w-full rounded-md border border-line bg-card px-3 py-2"
           >
             <option value="">{main ? `${skillName(main.goal)}, from your main interest` : "From your main interest"}</option>
-            {catalogue.skills.map((skill) => (
-              <option key={skill.id} value={skill.id}>
-                {skill.name}
-              </option>
-            ))}
+            <GoalOptions catalogue={catalogue} />
           </select>
         </label>
         <label className="block">

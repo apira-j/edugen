@@ -41,7 +41,7 @@ const STYLES = {
   later: { box: "fill-card stroke-line", label: "Needs another skill first" },
 };
 
-export default function SkillMap({ catalogue, profile }) {
+export default function SkillMap({ catalogue, profile, onSkill }) {
   const [area, setArea] = useState(null); // null: the main interest
   const shown = area ?? profile.interests[0];
   const skills = skillsFor(shown, catalogue.skills);
@@ -73,8 +73,15 @@ export default function SkillMap({ catalogue, profile }) {
           </span>
         ))}
       </div>
+      <p className="mb-3 text-soft">Click a skill to see its courses.</p>
       <div className="overflow-x-auto rounded-lg border border-line bg-card p-5">
-        <svg width={width} height={height} role="group" aria-label="Skills and what they need">
+        <svg
+          viewBox={`0 0 ${width} ${height}`}
+          style={{ minWidth: width * 0.8, maxWidth: width * 1.5 }}
+          className="mx-auto w-full"
+          role="group"
+          aria-label="Skills and what they need"
+        >
           {skills.flatMap((skill) =>
             skill.requires.map((id) => {
               const from = positions[id];
@@ -95,8 +102,15 @@ export default function SkillMap({ catalogue, profile }) {
             const { x, y } = positions[skill.id];
             const { box, label } = STYLES[status(skill)];
             return (
-              <g key={skill.id}>
-                <title>{`${skill.name}: ${label}`}</title>
+              <g
+                key={skill.id}
+                role="button"
+                tabIndex={0}
+                className="cursor-pointer"
+                onClick={() => onSkill(skill.id)}
+                onKeyDown={(event) => event.key === "Enter" && onSkill(skill.id)}
+              >
+                <title>{`${skill.name}: ${label}. Show ${skill.courses} courses`}</title>
                 <rect x={x} y={y} width={WIDTH} height={HEIGHT} rx="8" strokeWidth="1.5" className={box} />
                 <text x={x + WIDTH / 2} y={y + HEIGHT / 2} dominantBaseline="central" textAnchor="middle" fontSize="13" className="fill-ink">
                   {skill.name}

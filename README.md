@@ -93,6 +93,3 @@ Tests: `pytest` in `backend` (77 tests), `npm test` in `frontend` (12 tests).
 | `backend/eval/` | Test sentences and measurement |
 | `frontend/src/` | React and Tailwind pages |
 
-## Put it online
-
-In Render choose **New > Blueprint** and pick this repository. No key is needed.

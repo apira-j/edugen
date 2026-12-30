@@ -1,0 +1,593 @@
+[
+ {
+  "id": "python-from-zero",
+  "title": "Python from Zero",
+  "teaches": [
+   "python"
+  ],
+  "level": 1,
+  "hours": 20,
+  "description": "Write your first programs with variables, loops, functions and files. No experience needed."
+ },
+ {
+  "id": "python-for-problem-solving",
+  "title": "Python for Problem Solving",
+  "teaches": [
+   "python"
+  ],
+  "level": 1,
+  "hours": 15,
+  "description": "Practise lists, dictionaries and functions on small everyday problems and puzzles."
+ },
+ {
+  "id": "clean-python-with-classes",
+  "title": "Clean Python with Classes",
+  "teaches": [
+   "oop"
+  ],
+  "level": 2,
+  "hours": 18,
+  "description": "Organise larger programs with classes, inheritance and modules."
+ },
+ {
+  "id": "design-patterns-in-practice",
+  "title": "Design Patterns in Practice",
+  "teaches": [
+   "oop"
+  ],
+  "level": 3,
+  "hours": 16,
+  "description": "Recognise common object-oriented designs and choose simple ones for real code."
+ },
+ {
+  "id": "algorithms-and-data-structures",
+  "title": "Algorithms and Data Structures",
+  "teaches": [
+   "algorithms"
+  ],
+  "level": 2,
+  "hours": 30,
+  "description": "Sorting, searching, trees and graphs, with the reasoning behind their speed."
+ },
+ {
+  "id": "coding-interview-practice",
+  "title": "Coding Interview Practice",
+  "teaches": [
+   "algorithms"
+  ],
+  "level": 3,
+  "hours": 25,
+  "description": "Solve timed coding exercises like the ones asked in technical job interviews."
+ },
+ {
+  "id": "git-and-github-essentials",
+  "title": "Git and GitHub Essentials",
+  "teaches": [
+   "git"
+  ],
+  "level": 1,
+  "hours": 6,
+  "description": "Save versions of your code, work with branches and open pull requests."
+ },
+ {
+  "id": "team-workflows-with-git",
+  "title": "Team Workflows with Git",
+  "teaches": [
+   "git"
+  ],
+  "level": 2,
+  "hours": 8,
+  "description": "Resolve merge conflicts, review code and keep a clean project history."
+ },
+ {
+  "id": "testing-python-code",
+  "title": "Testing Python Code",
+  "teaches": [
+   "testing"
+  ],
+  "level": 2,
+  "hours": 12,
+  "description": "Write unit tests with pytest, find bugs early and change code without fear."
+ },
+ {
+  "id": "sql-for-beginners",
+  "title": "SQL for Beginners",
+  "teaches": [
+   "sql"
+  ],
+  "level": 1,
+  "hours": 12,
+  "description": "Query tables, filter rows, join data and calculate totals."
+ },
+ {
+  "id": "advanced-sql-queries",
+  "title": "Advanced SQL Queries",
+  "teaches": [
+   "sql"
+  ],
+  "level": 3,
+  "hours": 14,
+  "description": "Window functions, subqueries and slow query analysis for reporting."
+ },
+ {
+  "id": "statistics-for-data-work",
+  "title": "Statistics for Data Work",
+  "teaches": [
+   "statistics"
+  ],
+  "level": 1,
+  "hours": 24,
+  "description": "Averages, probability, distributions, confidence intervals and hypothesis tests."
+ },
+ {
+  "id": "experiments-and-a-b-tests",
+  "title": "Experiments and A/B Tests",
+  "teaches": [
+   "statistics"
+  ],
+  "level": 2,
+  "hours": 12,
+  "description": "Plan an experiment, choose a sample size and read the result correctly."
+ },
+ {
+  "id": "linear-algebra-for-machine-learning",
+  "title": "Linear Algebra for Machine Learning",
+  "teaches": [
+   "linear-algebra"
+  ],
+  "level": 1,
+  "hours": 20,
+  "description": "Vectors, matrices, projections and decompositions, explained with pictures."
+ },
+ {
+  "id": "data-analysis-with-pandas",
+  "title": "Data Analysis with pandas",
+  "teaches": [
+   "pandas"
+  ],
+  "level": 2,
+  "hours": 18,
+  "description": "Load messy spreadsheets, clean missing values, group and summarise tables."
+ },
+ {
+  "id": "charts-that-tell-a-story",
+  "title": "Charts that Tell a Story",
+  "teaches": [
+   "visualisation"
+  ],
+  "level": 2,
+  "hours": 10,
+  "description": "Choose the right chart and build clear graphs and dashboards from data."
+ },
+ {
+  "id": "from-spreadsheet-to-dashboard",
+  "title": "From Spreadsheet to Dashboard",
+  "teaches": [
+   "pandas",
+   "visualisation"
+  ],
+  "level": 2,
+  "hours": 22,
+  "description": "Clean a company dataset and publish an interactive dashboard for managers."
+ },
+ {
+  "id": "machine-learning-foundations",
+  "title": "Machine Learning Foundations",
+  "teaches": [
+   "machine-learning"
+  ],
+  "level": 2,
+  "hours": 35,
+  "description": "Train classification and regression models with scikit-learn and evaluate them honestly."
+ },
+ {
+  "id": "practical-predictive-models",
+  "title": "Practical Predictive Models",
+  "teaches": [
+   "machine-learning"
+  ],
+  "level": 3,
+  "hours": 28,
+  "description": "Feature engineering, gradient boosting and cross-validation on business data."
+ },
+ {
+  "id": "deep-learning-with-pytorch",
+  "title": "Deep Learning with PyTorch",
+  "teaches": [
+   "deep-learning"
+  ],
+  "level": 3,
+  "hours": 40,
+  "description": "Build and train neural networks, from a single neuron to transformers."
+ },
+ {
+  "id": "neural-networks-explained",
+  "title": "Neural Networks Explained",
+  "teaches": [
+   "deep-learning"
+  ],
+  "level": 2,
+  "hours": 18,
+  "description": "Understand layers, backpropagation and overfitting before writing big models."
+ },
+ {
+  "id": "text-mining-and-language-processing",
+  "title": "Text Mining and Language Processing",
+  "teaches": [
+   "nlp"
+  ],
+  "level": 2,
+  "hours": 24,
+  "description": "Turn text into numbers with TF-IDF and embeddings, then classify documents."
+ },
+ {
+  "id": "transformers-for-text",
+  "title": "Transformers for Text",
+  "teaches": [
+   "nlp"
+  ],
+  "level": 3,
+  "hours": 26,
+  "description": "Fine-tune pretrained language models for translation, summaries and sentiment."
+ },
+ {
+  "id": "building-chatbots-with-language-models",
+  "title": "Building Chatbots with Language Models",
+  "teaches": [
+   "llm-apps"
+  ],
+  "level": 3,
+  "hours": 20,
+  "description": "Connect a large language model to your documents with retrieval, and test its answers."
+ },
+ {
+  "id": "ai-agents-and-tool-use",
+  "title": "AI Agents and Tool Use",
+  "teaches": [
+   "llm-apps"
+  ],
+  "level": 3,
+  "hours": 18,
+  "description": "Let a language model call tools safely, plan steps and explain its actions."
+ },
+ {
+  "id": "image-recognition-with-deep-learning",
+  "title": "Image Recognition with Deep Learning",
+  "teaches": [
+   "computer-vision"
+  ],
+  "level": 3,
+  "hours": 28,
+  "description": "Classify photos and detect objects with convolutional networks."
+ },
+ {
+  "id": "recommendation-systems",
+  "title": "Recommendation Systems",
+  "teaches": [
+   "recommenders"
+  ],
+  "level": 3,
+  "hours": 22,
+  "description": "Suggest films, products or courses with content-based and collaborative filtering."
+ },
+ {
+  "id": "html-and-css-basics",
+  "title": "HTML and CSS Basics",
+  "teaches": [
+   "html-css"
+  ],
+  "level": 1,
+  "hours": 14,
+  "description": "Build and style your first web page with a layout that works on phones."
+ },
+ {
+  "id": "responsive-layouts",
+  "title": "Responsive Layouts",
+  "teaches": [
+   "html-css"
+  ],
+  "level": 2,
+  "hours": 10,
+  "description": "Use flexbox and grid to adapt a website to every screen size."
+ },
+ {
+  "id": "javascript-essentials",
+  "title": "JavaScript Essentials",
+  "teaches": [
+   "javascript"
+  ],
+  "level": 1,
+  "hours": 22,
+  "description": "Make web pages interactive with events, functions and data from the internet."
+ },
+ {
+  "id": "modern-javascript-in-depth",
+  "title": "Modern JavaScript in Depth",
+  "teaches": [
+   "javascript"
+  ],
+  "level": 2,
+  "hours": 20,
+  "description": "Promises, modules, closures and browser tools for confident front-end work."
+ },
+ {
+  "id": "typescript-for-javascript-developers",
+  "title": "TypeScript for JavaScript Developers",
+  "teaches": [
+   "typescript"
+  ],
+  "level": 2,
+  "hours": 12,
+  "description": "Add types to JavaScript to catch mistakes before the code runs."
+ },
+ {
+  "id": "react-for-beginners",
+  "title": "React for Beginners",
+  "teaches": [
+   "react"
+  ],
+  "level": 2,
+  "hours": 24,
+  "description": "Create user interfaces from components, state and props."
+ },
+ {
+  "id": "advanced-react-patterns",
+  "title": "Advanced React Patterns",
+  "teaches": [
+   "react"
+  ],
+  "level": 3,
+  "hours": 18,
+  "description": "Custom hooks, performance, forms and state shared across a large application."
+ },
+ {
+  "id": "rest-apis-with-fastapi",
+  "title": "REST APIs with FastAPI",
+  "teaches": [
+   "rest-api"
+  ],
+  "level": 2,
+  "hours": 16,
+  "description": "Create a web service in Python with routes, validation and automatic documentation."
+ },
+ {
+  "id": "api-design-principles",
+  "title": "API Design Principles",
+  "teaches": [
+   "rest-api"
+  ],
+  "level": 3,
+  "hours": 10,
+  "description": "Name resources, handle errors and versions, and write an interface others enjoy using."
+ },
+ {
+  "id": "relational-database-design",
+  "title": "Relational Database Design",
+  "teaches": [
+   "databases"
+  ],
+  "level": 2,
+  "hours": 14,
+  "description": "Model tables, keys and relations, and avoid duplicated data."
+ },
+ {
+  "id": "full-stack-project-with-react-and-fastapi",
+  "title": "Full-Stack Project with React and FastAPI",
+  "teaches": [
+   "full-stack"
+  ],
+  "level": 3,
+  "hours": 40,
+  "description": "Build and publish a complete application with a front end, an API and a database."
+ },
+ {
+  "id": "linux-command-line",
+  "title": "Linux Command Line",
+  "teaches": [
+   "linux"
+  ],
+  "level": 1,
+  "hours": 10,
+  "description": "Move around the terminal, manage files, permissions and processes."
+ },
+ {
+  "id": "shell-scripting",
+  "title": "Shell Scripting",
+  "teaches": [
+   "linux"
+  ],
+  "level": 2,
+  "hours": 10,
+  "description": "Automate boring server jobs with bash scripts."
+ },
+ {
+  "id": "how-networks-work",
+  "title": "How Networks Work",
+  "teaches": [
+   "networking"
+  ],
+  "level": 1,
+  "hours": 16,
+  "description": "IP addresses, DNS, routing and what happens when you open a website."
+ },
+ {
+  "id": "docker-in-practice",
+  "title": "Docker in Practice",
+  "teaches": [
+   "docker"
+  ],
+  "level": 2,
+  "hours": 14,
+  "description": "Package an application in a container and run it the same way everywhere."
+ },
+ {
+  "id": "cloud-computing-fundamentals",
+  "title": "Cloud Computing Fundamentals",
+  "teaches": [
+   "cloud-basics"
+  ],
+  "level": 1,
+  "hours": 14,
+  "description": "Virtual machines, storage, managed services and how the bill is calculated."
+ },
+ {
+  "id": "deploying-applications-on-azure",
+  "title": "Deploying Applications on Azure",
+  "teaches": [
+   "cloud-basics"
+  ],
+  "level": 2,
+  "hours": 20,
+  "description": "Host web apps, databases and event-driven functions in the cloud."
+ },
+ {
+  "id": "continuous-integration-and-delivery",
+  "title": "Continuous Integration and Delivery",
+  "teaches": [
+   "ci-cd"
+  ],
+  "level": 2,
+  "hours": 14,
+  "description": "Test and publish each change automatically with GitHub Actions."
+ },
+ {
+  "id": "kubernetes-for-developers",
+  "title": "Kubernetes for Developers",
+  "teaches": [
+   "kubernetes"
+  ],
+  "level": 3,
+  "hours": 26,
+  "description": "Run many containers, scale them and update them without downtime."
+ },
+ {
+  "id": "mlops-models-in-production",
+  "title": "MLOps: Models in Production",
+  "teaches": [
+   "mlops"
+  ],
+  "level": 3,
+  "hours": 30,
+  "description": "Version data and models, deploy predictions and watch for drift."
+ },
+ {
+  "id": "cybersecurity-foundations",
+  "title": "Cybersecurity Foundations",
+  "teaches": [
+   "security-basics"
+  ],
+  "level": 1,
+  "hours": 18,
+  "description": "Threats, passwords, malware and how companies protect their systems."
+ },
+ {
+  "id": "security-for-small-companies",
+  "title": "Security for Small Companies",
+  "teaches": [
+   "security-basics"
+  ],
+  "level": 2,
+  "hours": 10,
+  "description": "Access rights, backups, staff training and what to do after an incident."
+ },
+ {
+  "id": "web-application-security",
+  "title": "Web Application Security",
+  "teaches": [
+   "web-security"
+  ],
+  "level": 3,
+  "hours": 22,
+  "description": "Understand and prevent injection, broken access control and cross-site scripting."
+ },
+ {
+  "id": "applied-cryptography",
+  "title": "Applied Cryptography",
+  "teaches": [
+   "cryptography"
+  ],
+  "level": 3,
+  "hours": 20,
+  "description": "Encryption, hashing, signatures and certificates, and how to use them correctly."
+ },
+ {
+  "id": "ethical-hacking-lab",
+  "title": "Ethical Hacking Lab",
+  "teaches": [
+   "pen-testing"
+  ],
+  "level": 3,
+  "hours": 32,
+  "description": "Find weaknesses in practice systems with permission, then write a clear report."
+ },
+ {
+  "id": "talking-to-users",
+  "title": "Talking to Users",
+  "teaches": [
+   "user-research"
+  ],
+  "level": 1,
+  "hours": 8,
+  "description": "Prepare interviews, listen without leading and turn notes into findings."
+ },
+ {
+  "id": "usability-testing",
+  "title": "Usability Testing",
+  "teaches": [
+   "user-research"
+  ],
+  "level": 2,
+  "hours": 10,
+  "description": "Watch people use a product, measure problems and choose what to fix first."
+ },
+ {
+  "id": "interface-design-basics",
+  "title": "Interface Design Basics",
+  "teaches": [
+   "ui-design"
+  ],
+  "level": 1,
+  "hours": 14,
+  "description": "Colour, type, spacing and hierarchy for clear screens."
+ },
+ {
+  "id": "design-systems",
+  "title": "Design Systems",
+  "teaches": [
+   "ui-design"
+  ],
+  "level": 3,
+  "hours": 16,
+  "description": "Create reusable components and shared rules for a consistent product."
+ },
+ {
+  "id": "prototyping-in-figma",
+  "title": "Prototyping in Figma",
+  "teaches": [
+   "prototyping"
+  ],
+  "level": 2,
+  "hours": 12,
+  "description": "Turn sketches into clickable mock-ups and test an idea before coding."
+ },
+ {
+  "id": "accessible-websites",
+  "title": "Accessible Websites",
+  "teaches": [
+   "accessibility"
+  ],
+  "level": 2,
+  "hours": 10,
+  "description": "Make pages usable with a keyboard, a screen reader or low vision."
+ },
+ {
+  "id": "product-management-fundamentals",
+  "title": "Product Management Fundamentals",
+  "teaches": [
+   "product"
+  ],
+  "level": 2,
+  "hours": 18,
+  "description": "Choose what to build, write a roadmap and measure success."
+ }
+]

@@ -1,0 +1,341 @@
+{
+ "areas": [
+  {
+   "id": "programming",
+   "name": "Programming",
+   "goal": "algorithms"
+  },
+  {
+   "id": "data",
+   "name": "Data and machine learning",
+   "goal": "machine-learning"
+  },
+  {
+   "id": "web",
+   "name": "Web development",
+   "goal": "full-stack"
+  },
+  {
+   "id": "cloud",
+   "name": "Cloud and DevOps",
+   "goal": "kubernetes"
+  },
+  {
+   "id": "security",
+   "name": "Cybersecurity",
+   "goal": "pen-testing"
+  },
+  {
+   "id": "design",
+   "name": "Design and product",
+   "goal": "prototyping"
+  }
+ ],
+ "skills": [
+  {
+   "id": "python",
+   "name": "Python basics",
+   "area": "programming",
+   "requires": []
+  },
+  {
+   "id": "oop",
+   "name": "Object-oriented programming",
+   "area": "programming",
+   "requires": [
+    "python"
+   ]
+  },
+  {
+   "id": "algorithms",
+   "name": "Algorithms",
+   "area": "programming",
+   "requires": [
+    "python"
+   ]
+  },
+  {
+   "id": "git",
+   "name": "Git",
+   "area": "programming",
+   "requires": []
+  },
+  {
+   "id": "testing",
+   "name": "Automated testing",
+   "area": "programming",
+   "requires": [
+    "python"
+   ]
+  },
+  {
+   "id": "sql",
+   "name": "SQL",
+   "area": "data",
+   "requires": []
+  },
+  {
+   "id": "statistics",
+   "name": "Statistics",
+   "area": "data",
+   "requires": []
+  },
+  {
+   "id": "linear-algebra",
+   "name": "Linear algebra",
+   "area": "data",
+   "requires": []
+  },
+  {
+   "id": "pandas",
+   "name": "Data analysis with pandas",
+   "area": "data",
+   "requires": [
+    "python"
+   ]
+  },
+  {
+   "id": "visualisation",
+   "name": "Data visualisation",
+   "area": "data",
+   "requires": [
+    "pandas"
+   ]
+  },
+  {
+   "id": "machine-learning",
+   "name": "Machine learning",
+   "area": "data",
+   "requires": [
+    "pandas",
+    "statistics",
+    "linear-algebra"
+   ]
+  },
+  {
+   "id": "deep-learning",
+   "name": "Deep learning",
+   "area": "data",
+   "requires": [
+    "machine-learning"
+   ]
+  },
+  {
+   "id": "nlp",
+   "name": "Language processing",
+   "area": "data",
+   "requires": [
+    "machine-learning"
+   ]
+  },
+  {
+   "id": "llm-apps",
+   "name": "Apps with language models",
+   "area": "data",
+   "requires": [
+    "nlp",
+    "rest-api"
+   ]
+  },
+  {
+   "id": "computer-vision",
+   "name": "Computer vision",
+   "area": "data",
+   "requires": [
+    "deep-learning"
+   ]
+  },
+  {
+   "id": "recommenders",
+   "name": "Recommendation systems",
+   "area": "data",
+   "requires": [
+    "machine-learning"
+   ]
+  },
+  {
+   "id": "html-css",
+   "name": "HTML and CSS",
+   "area": "web",
+   "requires": []
+  },
+  {
+   "id": "javascript",
+   "name": "JavaScript",
+   "area": "web",
+   "requires": [
+    "html-css"
+   ]
+  },
+  {
+   "id": "typescript",
+   "name": "TypeScript",
+   "area": "web",
+   "requires": [
+    "javascript"
+   ]
+  },
+  {
+   "id": "react",
+   "name": "React",
+   "area": "web",
+   "requires": [
+    "javascript"
+   ]
+  },
+  {
+   "id": "rest-api",
+   "name": "REST APIs",
+   "area": "web",
+   "requires": [
+    "python"
+   ]
+  },
+  {
+   "id": "databases",
+   "name": "Database design",
+   "area": "web",
+   "requires": [
+    "sql"
+   ]
+  },
+  {
+   "id": "full-stack",
+   "name": "Full-stack applications",
+   "area": "web",
+   "requires": [
+    "react",
+    "rest-api",
+    "databases"
+   ]
+  },
+  {
+   "id": "linux",
+   "name": "Linux command line",
+   "area": "cloud",
+   "requires": []
+  },
+  {
+   "id": "networking",
+   "name": "Networking",
+   "area": "cloud",
+   "requires": []
+  },
+  {
+   "id": "docker",
+   "name": "Docker",
+   "area": "cloud",
+   "requires": [
+    "linux"
+   ]
+  },
+  {
+   "id": "cloud-basics",
+   "name": "Cloud basics",
+   "area": "cloud",
+   "requires": [
+    "networking"
+   ]
+  },
+  {
+   "id": "ci-cd",
+   "name": "Continuous delivery",
+   "area": "cloud",
+   "requires": [
+    "git",
+    "docker",
+    "testing"
+   ]
+  },
+  {
+   "id": "kubernetes",
+   "name": "Kubernetes",
+   "area": "cloud",
+   "requires": [
+    "docker",
+    "cloud-basics"
+   ]
+  },
+  {
+   "id": "mlops",
+   "name": "MLOps",
+   "area": "cloud",
+   "requires": [
+    "machine-learning",
+    "docker",
+    "ci-cd"
+   ]
+  },
+  {
+   "id": "security-basics",
+   "name": "Security basics",
+   "area": "security",
+   "requires": [
+    "networking"
+   ]
+  },
+  {
+   "id": "web-security",
+   "name": "Web security",
+   "area": "security",
+   "requires": [
+    "security-basics",
+    "rest-api"
+   ]
+  },
+  {
+   "id": "cryptography",
+   "name": "Cryptography",
+   "area": "security",
+   "requires": [
+    "algorithms"
+   ]
+  },
+  {
+   "id": "pen-testing",
+   "name": "Penetration testing",
+   "area": "security",
+   "requires": [
+    "web-security",
+    "linux"
+   ]
+  },
+  {
+   "id": "user-research",
+   "name": "User research",
+   "area": "design",
+   "requires": []
+  },
+  {
+   "id": "ui-design",
+   "name": "Interface design",
+   "area": "design",
+   "requires": []
+  },
+  {
+   "id": "prototyping",
+   "name": "Prototyping",
+   "area": "design",
+   "requires": [
+    "ui-design"
+   ]
+  },
+  {
+   "id": "accessibility",
+   "name": "Accessibility",
+   "area": "design",
+   "requires": [
+    "html-css",
+    "ui-design"
+   ]
+  },
+  {
+   "id": "product",
+   "name": "Product management",
+   "area": "design",
+   "requires": [
+    "user-research"
+   ]
+  }
+ ]
+}

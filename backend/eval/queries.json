@@ -1,0 +1,199 @@
+[
+ {
+  "query": "learn to code with no experience",
+  "skills": [
+   "python"
+  ]
+ },
+ {
+  "query": "prepare for coding job interviews",
+  "skills": [
+   "algorithms"
+  ]
+ },
+ {
+  "query": "save versions of my code and work in a team",
+  "skills": [
+   "git"
+  ]
+ },
+ {
+  "query": "write unit tests with pytest",
+  "skills": [
+   "testing"
+  ]
+ },
+ {
+  "query": "query tables and join data",
+  "skills": [
+   "sql"
+  ]
+ },
+ {
+  "query": "understand probability and hypothesis tests",
+  "skills": [
+   "statistics"
+  ]
+ },
+ {
+  "query": "clean messy spreadsheets",
+  "skills": [
+   "pandas"
+  ]
+ },
+ {
+  "query": "make clear graphs for my manager",
+  "skills": [
+   "visualisation"
+  ]
+ },
+ {
+  "query": "predict customer churn with scikit-learn",
+  "skills": [
+   "machine-learning"
+  ]
+ },
+ {
+  "query": "build neural networks",
+  "skills": [
+   "deep-learning"
+  ]
+ },
+ {
+  "query": "classify documents and analyse sentiment",
+  "skills": [
+   "nlp"
+  ]
+ },
+ {
+  "query": "connect a chatbot to my own documents",
+  "skills": [
+   "llm-apps"
+  ]
+ },
+ {
+  "query": "detect objects in photos",
+  "skills": [
+   "computer-vision"
+  ]
+ },
+ {
+  "query": "suggest films to users like Netflix",
+  "skills": [
+   "recommenders"
+  ]
+ },
+ {
+  "query": "make my first web page",
+  "skills": [
+   "html-css"
+  ]
+ },
+ {
+  "query": "add types to my front-end code",
+  "skills": [
+   "typescript"
+  ]
+ },
+ {
+  "query": "create user interfaces from components",
+  "skills": [
+   "react"
+  ]
+ },
+ {
+  "query": "build a web service in Python",
+  "skills": [
+   "rest-api"
+  ]
+ },
+ {
+  "query": "model tables and relations for an app",
+  "skills": [
+   "databases"
+  ]
+ },
+ {
+  "query": "run my app in a container",
+  "skills": [
+   "docker"
+  ]
+ },
+ {
+  "query": "host a website on Azure",
+  "skills": [
+   "cloud-basics"
+  ]
+ },
+ {
+  "query": "publish every change automatically",
+  "skills": [
+   "ci-cd"
+  ]
+ },
+ {
+  "query": "deploy models and watch for drift",
+  "skills": [
+   "mlops"
+  ]
+ },
+ {
+  "query": "encryption and digital signatures",
+  "skills": [
+   "cryptography"
+  ]
+ },
+ {
+  "query": "ethical hacking",
+  "skills": [
+   "pen-testing"
+  ]
+ },
+ {
+  "query": "interview users about their needs",
+  "skills": [
+   "user-research"
+  ]
+ },
+ {
+  "query": "clickable mock-ups before coding",
+  "skills": [
+   "prototyping"
+  ]
+ },
+ {
+  "query": "make a site usable for blind people",
+  "skills": [
+   "accessibility"
+  ]
+ },
+ {
+  "query": "decide what to build next",
+  "skills": [
+   "product"
+  ]
+ },
+ {
+  "query": "become an AI engineer",
+  "skills": [
+   "machine-learning",
+   "deep-learning",
+   "llm-apps"
+  ]
+ },
+ {
+  "query": "work as a front-end developer",
+  "skills": [
+   "javascript",
+   "react",
+   "html-css",
+   "typescript"
+  ]
+ },
+ {
+  "query": "automate server jobs",
+  "skills": [
+   "linux"
+  ]
+ }
+]
